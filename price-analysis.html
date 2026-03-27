@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Sales Analysis - Price Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-mobile-alt"></i>
+                <h2>iPhone Analysis</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="product-comparison.html" class="nav-link">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Product Comparison</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="price-analysis.html" class="nav-link active">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Price Analysis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="model-comparison.html" class="nav-link">
+                        <i class="fas fa-mobile"></i>
+                        <span>Model Comparison</span>
+                    </a>
+                </li>
+                <li class="nav-item" style="margin-top: auto;">
+                    <a href="#" class="nav-link" id="sidebar-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Price Analysis</h1>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Fasal&background=0D8ABC&color=fff" alt="User Avatar">
+                    <span class="user-name">Fasal</span>
+                    <button class="logout-btn" onclick="location.href='login.html'">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label class="filter-label">iPhone Series</label>
+                    <select class="filter-select" id="series-filter">
+                        <option value="all">All Series</option>
+                        <option value="16">iPhone 16</option>
+                        <option value="15">iPhone 15</option>
+                        <option value="14">iPhone 14</option>
+                        <option value="13">iPhone 13</option>
+                        <option value="12">iPhone 12</option>
+                        <option value="11">iPhone 11</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Model Type</label>
+                    <select class="filter-select" id="model-filter">
+                        <option value="all">All Models</option>
+                        <option value="standard">Standard</option>
+                        <option value="plus">Plus</option>
+                        <option value="pro">Pro</option>
+                        <option value="promax">Pro Max</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Storage</label>
+                    <select class="filter-select" id="storage-filter">
+                        <option value="all">All Storage</option>
+                        <option value="64">64 GB</option>
+                        <option value="128">128 GB</option>
+                        <option value="256">256 GB</option>
+                        <option value="512">512 GB</option>
+                        <option value="1024">1 TB</option>
+                    </select>
+                </div>
+                <button class="filter-btn" id="apply-filter">Apply Filter</button>
+            </div>
+
+            <!-- Price Trend Charts -->
+            <div class="price-chart-container">
+                <div class="price-chart">
+                    <h3 class="price-chart-title">Price Trend by Series</h3>
+                    <canvas id="priceTrendChart"></canvas>
+                </div>
+                <div class="price-chart">
+                    <h3 class="price-chart-title">Discount Percentage by Series</h3>
+                    <canvas id="discountChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Price vs Rating Scatter Plot -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Price vs Rating Analysis</h2>
+                </div>
+                <div class="chart">
+                    <canvas id="priceRatingChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Price Distribution -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Price Distribution by Model Type</h2>
+                </div>
+                <div class="chart">
+                    <canvas id="priceDistributionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Price Analysis Table -->
+            <div class="table-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Price Analysis Summary</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Series</th>
+                            <th>Avg. Price (₹)</th>
+                            <th>Min Price (₹)</th>
+                            <th>Max Price (₹)</th>
+                            <th>Avg. Discount</th>
+                            <th>Price Change YoY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>iPhone 16</td>
+                            <td>119,999</td>
+                            <td>89,999</td>
+                            <td>169,999</td>
+                            <td>7.5%</td>
+                            <td><span class="status orange">+12.5%</span></td>
+                        </tr>
+                        <tr>
+                            <td>iPhone 15</td>
+                            <td>109,999</td>
+                            <td>79,999</td>
+                            <td>159,999</td>
+                            <td>8.2%</td>
+                            <td><span class="status orange">+10.0%</span></td>
+                        </tr>
+                        <tr>
+                            <td>iPhone 14</td>
+                            <td>99,999</td>
+                            <td>69,999</td>
+                            <td>129,999</td>
+                            <td>9.0%</td>
+                            <td><span class="status orange">+8.7%</span></td>
+                        </tr>
+                        <tr>
+                            <td>iPhone 13</td>
+                            <td>89,999</td>
+                            <td>59,999</td>
+                            <td>109,999</td>
+                            <td>18.0%</td>
+                            <td><span class="status green">-5.3%</span></td>
+                        </tr>
+                        <tr>
+                            <td>iPhone 12</td>
+                            <td>74,999</td>
+                            <td>54,999</td>
+                            <td>99,999</td>
+                            <td>22.0%</td>
+                            <td><span class="status green">-15.0%</span></td>
+                        </tr>
+                        <tr>
+                            <td>iPhone 11</td>
+                            <td>42,999</td>
+                            <td>42,999</td>
+                            <td>42,999</td>
+                            <td>21.0%</td>
+                            <td><span class="status green">-25.0%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!sessionStorage.getItem('loggedIn')) {
+                window.location.href = 'login.html';
+            }
+            
+            // Initialize charts
+            initPriceTrendChart();
+            initDiscountChart();
+            initPriceRatingChart();
+            initPriceDistributionChart();
+            
+            // Apply filter button
+            document.getElementById('apply-filter').addEventListener('click', function() {
+                // Update charts based on filters
+                updateCharts();
+            });
+        });
+
+        // Price data by series
+        const priceData = {
+            '11': {
+                standard: { '64': 42999 },
+                pro: { '64': 74999, '256': 84999 },
+                promax: { '64': 84999, '256': 94999 }
+            },
+            '12': {
+                standard: { '64': 54999, '128': 59999 },
+                mini: { '64': 49999, '128': 54999 },
+                pro: { '128': 89999, '256': 99999 },
+                promax: { '128': 99999, '256': 109999 }
+            },
+            '13': {
+                standard: { '128': 59999, '256': 69999 },
+                mini: { '128': 54999, '256': 64999 },
+                pro: { '128': 99999, '256': 109999 },
+                promax: { '128': 109999, '256': 119999 }
+            },
+            '14': {
+                standard: { '128': 69999, '256': 79999 },
+                plus: { '128': 79999, '256': 89999 },
+                pro: { '128': 119999, '256': 129999 },
+                promax: { '128': 129999, '256': 139999 }
+            },
+            '15': {
+                standard: { '128': 79999, '256': 89999 },
+                plus: { '128': 89999, '256': 99999 },
+                pro: { '128': 134999, '256': 144999 },
+                promax: { '256': 159999, '512': 179999 }
+            },
+            '16': {
+                standard: { '128': 89999, '256': 99999 },
+                plus: { '128': 99999, '256': 109999 },
+                pro: { '128': 149999, '256': 159999 },
+                promax: { '256': 169999, '512': 189999 }
+            }
+        };
+
+        // Discount data by series
+        const discountData = {
+            '11': 21,
+            '12': 22,
+            '13': 18,
+            '14': 9,
+            '15': 8.2,
+            '16': 7.5
+        };
+
+        // Rating data by series
+        const ratingData = {
+            '11': 4.6,
+            '12': 4.7,
+            '13': 4.8,
+            '14': 4.8,
+            '15': 4.9,
+            '16': 4.9
+        };
+
+        // Initialize Price Trend Chart
+        function initPriceTrendChart(seriesFilter = 'all', modelFilter = 'all', storageFilter = 'all') {
+            const ctx = document.getElementById('priceTrendChart').getContext('2d');
+            
+            // Filter series based on the filter value
+            let filteredSeries = Object.keys(priceData);
+            if (seriesFilter !== 'all') {
+                filteredSeries = [seriesFilter];
+            }
+            
+            // Extract base model prices for each series
+            const seriesLabels = filteredSeries.map(series => 'iPhone ' + series);
+            
+            // Filter models based on the filter value
+            let modelsToShow = ['standard', 'pro', 'promax'];
+            if (modelFilter !== 'all') {
+                modelsToShow = [modelFilter];
+            }
+            
+            // Create datasets for each model type that should be shown
+            const datasets = [];
+            
+            if (modelsToShow.includes('standard')) {
+                const standardPrices = filteredSeries.map(series => {
+                    const modelData = priceData[series];
+                    if (!modelData.standard) return 0;
+                    
+                    // Filter storage
+                    let storageValues = Object.entries(modelData.standard);
+                    if (storageFilter !== 'all') {
+                        storageValues = storageValues.filter(([storage]) => storage === storageFilter);
+                        if (storageValues.length === 0) return 0;
+                    }
+                    
+                    return storageValues[0][1]; // Return the first storage option price
+                });
+                
+                datasets.push({
+                    label: 'Standard Model',
+                    data: standardPrices,
+                    borderColor: '#34c759',
+                    backgroundColor: 'rgba(52, 199, 89, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                });
+            }
+            
+            if (modelsToShow.includes('pro')) {
+                const proPrices = filteredSeries.map(series => {
+                    const modelData = priceData[series];
+                    if (!modelData.pro) return 0;
+                    
+                    // Filter storage
+                    let storageValues = Object.entries(modelData.pro);
+                    if (storageFilter !== 'all') {
+                        storageValues = storageValues.filter(([storage]) => storage === storageFilter);
+                        if (storageValues.length === 0) return 0;
+                    }
+                    
+                    return storageValues[0][1]; // Return the first storage option price
+                });
+                
+                datasets.push({
+                    label: 'Pro Model',
+                    data: proPrices,
+                    borderColor: '#0071e3',
+                    backgroundColor: 'rgba(0, 113, 227, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                });
+            }
+            
+            if (modelsToShow.includes('promax')) {
+                const proMaxPrices = filteredSeries.map(series => {
+                    const modelData = priceData[series];
+                    if (!modelData.promax) return 0;
+                    
+                    // Filter storage
+                    let storageValues = Object.entries(modelData.promax);
+                    if (storageFilter !== 'all') {
+                        storageValues = storageValues.filter(([storage]) => storage === storageFilter);
+                        if (storageValues.length === 0) return 0;
+                    }
+                    
+                    return storageValues[0][1]; // Return the first storage option price
+                });
+                
+                datasets.push({
+                    label: 'Pro Max Model',
+                    data: proMaxPrices,
+                    borderColor: '#ff9500',
+                    backgroundColor: 'rgba(255, 149, 0, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                });
+            }
+            
+            // Store chart instance for later destruction
+            window.priceTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: seriesLabels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ₹' + context.parsed.y.toLocaleString();
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Price Trend by Series' + (seriesFilter !== 'all' ? ` (iPhone ${seriesFilter})` : ''),
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Price (₹)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // Initialize Discount Chart
+        function initDiscountChart(seriesFilter = 'all', modelFilter = 'all', storageFilter = 'all') {
+            const ctx = document.getElementById('discountChart').getContext('2d');
+            
+            // Filter series based on the filter value
+            let filteredSeries = Object.keys(discountData);
+            if (seriesFilter !== 'all') {
+                filteredSeries = [seriesFilter];
+            }
+            
+            const seriesLabels = filteredSeries.map(series => 'iPhone ' + series);
+            const discountValues = filteredSeries.map(series => discountData[series]);
+            
+            // Store chart instance for later destruction
+            window.discountChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: seriesLabels,
+                    datasets: [{
+                        label: 'Discount Percentage',
+                        data: discountValues,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(153, 102, 255, 0.7)',
+                            'rgba(255, 159, 64, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Discount: ' + context.parsed.y + '%';
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Discount Percentage by Series' + (seriesFilter !== 'all' ? ` (iPhone ${seriesFilter})` : ''),
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Discount (%)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // Initialize Price vs Rating Chart
+        function initPriceRatingChart(seriesFilter = 'all', modelFilter = 'all', storageFilter = 'all') {
+            const ctx = document.getElementById('priceRatingChart').getContext('2d');
+            
+            // Create data points for scatter plot
+            const dataPoints = [];
+            
+            // Filter series based on the filter value
+            let filteredSeries = Object.keys(priceData);
+            if (seriesFilter !== 'all') {
+                filteredSeries = [seriesFilter];
+            }
+            
+            filteredSeries.forEach(series => {
+                const seriesRating = ratingData[series];
+                
+                // Filter models based on the filter value
+                let models = Object.keys(priceData[series]);
+                if (modelFilter !== 'all') {
+                    models = models.filter(model => model === modelFilter);
+                    if (models.length === 0) {
+                        // If no exact match, try partial match
+                        models = Object.keys(priceData[series]).filter(model => 
+                            model.includes(modelFilter));
+                    }
+                }
+                
+                models.forEach(model => {
+                    // Filter storage based on the filter value
+                    let storages = Object.keys(priceData[series][model]);
+                    if (storageFilter !== 'all') {
+                        storages = storages.filter(storage => storage === storageFilter);
+                        if (storages.length === 0) {
+                            // If no exact match, continue with all storages
+                            storages = Object.keys(priceData[series][model]);
+                        }
+                    }
+                    
+                    storages.forEach(storage => {
+                        const price = priceData[series][model][storage];
+                        // Add some random variation to ratings to make the scatter plot more interesting
+                        const adjustedRating = seriesRating + (Math.random() * 0.2 - 0.1);
+                        
+                        dataPoints.push({
+                            x: adjustedRating,
+                            y: price,
+                            series: series,
+                            model: model,
+                            storage: storage
+                        });
+                    });
+                });
+            });
+            
+            // Store chart instance for later destruction
+            window.priceRatingChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'iPhone Models',
+                        data: dataPoints,
+                        backgroundColor: function(context) {
+                            const value = context.dataset.data[context.dataIndex].series;
+                            const colorMap = {
+                                '11': 'rgba(255, 99, 132, 0.7)',
+                                '12': 'rgba(54, 162, 235, 0.7)',
+                                '13': 'rgba(255, 206, 86, 0.7)',
+                                '14': 'rgba(75, 192, 192, 0.7)',
+                                '15': 'rgba(153, 102, 255, 0.7)',
+                                '16': 'rgba(255, 159, 64, 0.7)'
+                            };
+                            return colorMap[value] || 'rgba(0, 0, 0, 0.7)';
+                        },
+                        pointRadius: 8,
+                        pointHoverRadius: 12
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const point = context.dataset.data[context.dataIndex];
+                                    return `iPhone ${point.series} ${point.model} (${point.storage}GB): Rating ${point.x.toFixed(1)}, Price ₹${point.y.toLocaleString()}`;
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Price vs Rating Analysis' + 
+                                  (seriesFilter !== 'all' ? ` (iPhone ${seriesFilter})` : '') +
+                                  (modelFilter !== 'all' ? ` (${modelFilter})` : '') +
+                                  (storageFilter !== 'all' ? ` (${storageFilter}GB)` : ''),
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Price (₹)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Rating'
+                            },
+                            min: 4.4,
+                            max: 5.1
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // Initialize Price Distribution Chart
+        function initPriceDistributionChart(seriesFilter = 'all', modelFilter = 'all', storageFilter = 'all') {
+            const ctx = document.getElementById('priceDistributionChart').getContext('2d');
+            
+            // Define model types to show
+            let modelTypes = ['standard', 'plus', 'pro', 'promax'];
+            if (modelFilter !== 'all') {
+                modelTypes = [modelFilter];
+            }
+            
+            const modelLabels = modelTypes.map(type => {
+                // Convert to display names
+                switch(type) {
+                    case 'standard': return 'Standard';
+                    case 'plus': return 'Plus';
+                    case 'pro': return 'Pro';
+                    case 'promax': return 'Pro Max';
+                    default: return type.charAt(0).toUpperCase() + type.slice(1);
+                }
+            });
+            
+            // Filter series based on the filter value
+            let filteredSeries = Object.keys(priceData);
+            if (seriesFilter !== 'all') {
+                filteredSeries = [seriesFilter];
+            }
+            
+            const averagePrices = modelTypes.map(type => {
+                let totalPrice = 0;
+                let count = 0;
+                
+                filteredSeries.forEach(series => {
+                    if (priceData[series][type]) {
+                        // Filter storage
+                        let storages = Object.keys(priceData[series][type]);
+                        if (storageFilter !== 'all') {
+                            storages = storages.filter(storage => storage === storageFilter);
+                            if (storages.length === 0) {
+                                // If no exact match, use all storages
+                                storages = Object.keys(priceData[series][type]);
+                            }
+                        }
+                        
+                        storages.forEach(storage => {
+                            totalPrice += priceData[series][type][storage];
+                            count++;
+                        });
+                    }
+                });
+                
+                return count > 0 ? totalPrice / count : 0;
+            });
+            
+            // Store chart instance for later destruction
+            window.priceDistributionChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: modelLabels,
+                    datasets: [{
+                        label: 'Average Price',
+                        data: averagePrices,
+                        backgroundColor: [
+                            'rgba(52, 199, 89, 0.7)',
+                            'rgba(0, 113, 227, 0.7)',
+                            'rgba(255, 149, 0, 0.7)',
+                            'rgba(255, 59, 48, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(52, 199, 89, 1)',
+                            'rgba(0, 113, 227, 1)',
+                            'rgba(255, 149, 0, 1)',
+                            'rgba(255, 59, 48, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Average Price: ₹' + context.parsed.y.toLocaleString();
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Price Distribution by Model Type' + 
+                                  (seriesFilter !== 'all' ? ` (iPhone ${seriesFilter})` : '') +
+                                  (storageFilter !== 'all' ? ` (${storageFilter}GB)` : ''),
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Average Price (₹)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // Update charts based on filters
+        function updateCharts() {
+            // Get filter values
+            const seriesFilter = document.getElementById('series-filter').value;
+            const modelFilter = document.getElementById('model-filter').value;
+            const storageFilter = document.getElementById('storage-filter').value;
+            
+            console.log("Applying filters:", {
+                series: seriesFilter,
+                model: modelFilter,
+                storage: storageFilter
+            });
+            
+            // Show loading animation
+            document.querySelectorAll('canvas').forEach(canvas => {
+                canvas.style.opacity = '0.3';
+                canvas.style.transition = 'opacity 0.3s';
+            });
+            
+            // Add loading indicator
+            const loadingIndicator = document.createElement('div');
+            loadingIndicator.className = 'loading-overlay';
+            loadingIndicator.innerHTML = '<div class="loading-spinner"></div><div>Updating charts...</div>';
+            document.querySelector('.main-content').appendChild(loadingIndicator);
+            
+            // Simulate data processing delay
+            setTimeout(() => {
+                // Remove any existing charts
+                if (window.priceTrendChart) window.priceTrendChart.destroy();
+                if (window.discountChart) window.discountChart.destroy();
+                if (window.priceRatingChart) window.priceRatingChart.destroy();
+                if (window.priceDistributionChart) window.priceDistributionChart.destroy();
+                
+                // Reinitialize charts with filtered data
+                initPriceTrendChart(seriesFilter, modelFilter, storageFilter);
+                initDiscountChart(seriesFilter, modelFilter, storageFilter);
+                initPriceRatingChart(seriesFilter, modelFilter, storageFilter);
+                initPriceDistributionChart(seriesFilter, modelFilter, storageFilter);
+                
+                // Remove loading indicator
+                document.querySelector('.loading-overlay').remove();
+                
+                // Restore canvas opacity
+                document.querySelectorAll('canvas').forEach(canvas => {
+                    canvas.style.opacity = '1';
+                });
+                
+                // Update the summary table
+                updatePriceAnalysisSummary(seriesFilter, modelFilter, storageFilter);
+                
+                // Update the summary table
+                updatePriceAnalysisSummary(seriesFilter, modelFilter, storageFilter);
+            }, 800);
+        }
+        
+        // Update price analysis summary table based on filters
+        function updatePriceAnalysisSummary(seriesFilter = 'all', modelFilter = 'all', storageFilter = 'all') {
+            const tableBody = document.querySelector('.data-table tbody');
+            
+            // Clear existing rows
+            tableBody.innerHTML = '';
+            
+            // Filter series based on the filter value
+            let filteredSeries = Object.keys(priceData);
+            if (seriesFilter !== 'all') {
+                filteredSeries = [seriesFilter];
+            }
+            
+            // Sort series in descending order (newest first)
+            filteredSeries.sort((a, b) => parseInt(b) - parseInt(a));
+            
+            filteredSeries.forEach(series => {
+                // Calculate average, min, max prices and discount for this series
+                let totalPrice = 0;
+                let minPrice = Infinity;
+                let maxPrice = 0;
+                let count = 0;
+                
+                // Filter models based on the filter value
+                let models = Object.keys(priceData[series]);
+                if (modelFilter !== 'all') {
+                    models = models.filter(model => model === modelFilter);
+                    if (models.length === 0) {
+                        // If no exact match, try partial match
+                        models = Object.keys(priceData[series]).filter(model => 
+                            model.includes(modelFilter));
+                    }
+                }
+                
+                models.forEach(model => {
+                    // Filter storage based on the filter value
+                    let storages = Object.keys(priceData[series][model]);
+                    if (storageFilter !== 'all') {
+                        storages = storages.filter(storage => storage === storageFilter);
+                        if (storages.length === 0) {
+                            // If no exact match, use all storages
+                            storages = Object.keys(priceData[series][model]);
+                        }
+                    }
+                    
+                    storages.forEach(storage => {
+                        const price = priceData[series][model][storage];
+                        totalPrice += price;
+                        minPrice = Math.min(minPrice, price);
+                        maxPrice = Math.max(maxPrice, price);
+                        count++;
+                    });
+                });
+                
+                // Skip if no data for this series with the current filters
+                if (count === 0) return;
+                
+                const avgPrice = totalPrice / count;
+                const discount = discountData[series];
+                
+                // Calculate YoY price change
+                const prevSeries = (parseInt(series) - 1).toString();
+                let yoyChange = '';
+                
+                if (priceData[prevSeries]) {
+                    let prevTotalPrice = 0;
+                    let prevCount = 0;
+                    
+                    Object.keys(priceData[prevSeries]).forEach(model => {
+                        Object.values(priceData[prevSeries][model]).forEach(price => {
+                            prevTotalPrice += price;
+                            prevCount++;
+                        });
+                    });
+                    
+                    if (prevCount > 0) {
+                        const prevAvgPrice = prevTotalPrice / prevCount;
+                        const change = ((avgPrice - prevAvgPrice) / prevAvgPrice) * 100;
+                        const changeClass = change >= 0 ? 'orange' : 'green';
+                        yoyChange = `<span class="status ${changeClass}">${change >= 0 ? '+' : ''}${change.toFixed(1)}%</span>`;
+                    }
+                }
+                
+                // Create table row
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>iPhone ${series}</td>
+                    <td>${Math.round(avgPrice).toLocaleString()}</td>
+                    <td>${minPrice.toLocaleString()}</td>
+                    <td>${maxPrice.toLocaleString()}</td>
+                    <td>${discount}%</td>
+                    <td>${yoyChange}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Handle logout
+        document.querySelector('.logout-btn').addEventListener('click', function() {
+            sessionStorage.removeItem('loggedIn');
+            window.location.href = 'login.html';
+        });
+        
+        // Handle sidebar logout
+        document.getElementById('sidebar-logout').addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.removeItem('loggedIn');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

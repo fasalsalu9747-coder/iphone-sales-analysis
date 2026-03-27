@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Sales Analysis - Model Comparison</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-mobile-alt"></i>
+                <h2>iPhone Analysis</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="product-comparison.html" class="nav-link">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Product Comparison</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="price-analysis.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Price Analysis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="model-comparison.html" class="nav-link active">
+                        <i class="fas fa-mobile"></i>
+                        <span>Model Comparison</span>
+                    </a>
+                </li>
+                <li class="nav-item" style="margin-top: auto;">
+                    <a href="#" class="nav-link" id="sidebar-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Model Comparison</h1>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Fasal&background=0D8ABC&color=fff" alt="User Avatar">
+                    <span class="user-name">Fasal</span>
+                    <button class="logout-btn" onclick="location.href='login.html'">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Model Selection -->
+            <div class="model-selection">
+                <h3 class="model-selection-title">Select iPhone Models to Compare</h3>
+                <div class="model-selection-grid" id="model-grid">
+                    <!-- Model options will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <!-- Comparison Charts -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Performance Comparison</h2>
+                    <div class="chart-actions">
+                        <button class="chart-btn active" data-chart="performance">Performance</button>
+                        <button class="chart-btn" data-chart="camera">Camera</button>
+                        <button class="chart-btn" data-chart="battery">Battery</button>
+                    </div>
+                </div>
+                <div class="chart">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Radar Chart for Overall Comparison -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Overall Comparison</h2>
+                </div>
+                <div class="chart">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Detailed Comparison Table -->
+            <div class="comparison-table-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Detailed Specifications Comparison</h2>
+                </div>
+                <table class="comparison-table" id="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Specification</th>
+                            <!-- Model headers will be dynamically added here -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Specification rows will be dynamically added here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sales Performance Comparison -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Sales Performance</h2>
+                </div>
+                <div class="chart">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!sessionStorage.getItem('loggedIn')) {
+                window.location.href = 'login.html';
+            }
+            
+            // Load model options
+            loadModelOptions();
+            
+            // Initialize charts with default models
+            updateCharts(['iphone16promax', 'iphone15promax', 'iphone14promax']);
+            
+            // Add click handler to the model grid container for better event delegation
+            document.getElementById('model-grid').addEventListener('click', function(e) {
+                // Find the closest model-option parent element
+                const modelOption = e.target.closest('.model-option');
+                if (modelOption) {
+                    const modelId = modelOption.getAttribute('data-id');
+                    if (modelId) {
+                        toggleModelSelection(modelId);
+                    }
+                }
+            });
+            
+            // Add direct click handlers for chart type buttons
+            document.querySelectorAll('.chart-btn[data-chart]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const chartType = this.getAttribute('data-chart');
+                    console.log("Changing chart type to:", chartType);
+                    
+                    // Update active state
+                    document.querySelectorAll('.chart-btn[data-chart]').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Update chart
+                    updateChartType(chartType);
+                });
+            });
+        });
+
+        // iPhone model data
+        const models = [
+            {
+                id: 'iphone16promax',
+                name: 'iPhone 16 Pro Max',
+                image: 'https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-16-pro-max-1.jpg',
+                specs: {
+                    processor: 'A18 Pro Bionic',
+                    ram: '12 GB',
+                    display: '6.9" Super Retina XDR',
+                    camera: '48MP + 48MP + 48MP',
+                    battery: '4,700 mAh',
+                    charging: '35W Wired, 15W MagSafe',
+                    storage: '256GB/512GB/1TB',
+                    material: 'Titanium',
+                    waterResistance: 'IP68 (6m for 30 mins)',
+                    os: 'iOS 18',
+                    faceId: 'Yes',
+                    dimensions: '163.0 x 77.6 x 8.25 mm',
+                    weight: '221g'
+                },
+                performance: {
+                    cpu: 95,
+                    gpu: 98,
+                    neural: 100,
+                    camera: 98,
+                    battery: 90,
+                    display: 95
+                },
+                sales: [10, 15, 20, 25, 30, 35]
+            },
+            {
+                id: 'iphone16pro',
+                name: 'iPhone 16 Pro',
+                image: 'https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-16-pro-1.jpg',
+                specs: {
+                    processor: 'A18 Pro Bionic',
+                    ram: '12 GB',
+                    display: '6.3" Super Retina XDR',
+                    camera: '48MP + 48MP + 12MP',
+                    battery: '4,400 mAh',
+                    charging: '35W Wired, 15W MagSafe',
+                    storage: '128GB/256GB/512GB/1TB',
+                    material: 'Titanium',
+                    waterResistance: 'IP68 (6m for 30 mins)',
+                    os: 'iOS 18',
+                    faceId: 'Yes',
+                    dimensions: '149.6 x 71.5 x 8.25 mm',
+                    weight: '199g'
+                },
+                performance: {
+                    cpu: 95,
+                    gpu: 98,
+                    neural: 100,
+                    camera: 95,
+                    battery: 85,
+                    display: 90
+                },
+                sales: [15, 20, 25, 30, 35, 40]
+            },
+            {
+                id: 'iphone16plus',
+                name: 'iPhone 16 Plus',
+                image: 'https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-16-plus-1.jpg',
+                specs: {
+                    processor: 'A18 Bionic',
+                    ram: '8 GB',
+                    display: '6.7" Super Retina XDR',
+                    camera: '48MP + 12MP',
+                    battery: '4,600 mAh',
+                    charging: '30W Wired, 15W MagSafe',
+                    storage: '128GB/256GB/512GB',
+                    material: 'Aluminum',
+                    waterResistance: 'IP68 (6m for 30 mins)',
+                    os: 'iOS 18',
+                    faceId: 'Yes',
+                    dimensions: '160.9 x 77.8 x 7.8 mm',
+                    weight: '203g'
+                },
+                performance: {
+                    cpu: 90,
+                    gpu: 85,
+                    neural: 90,
+                    camera: 85,
+                    battery: 88,
+                    display: 85
+                },
+                sales: [8, 12, 16, 20, 24, 28]
+            },
+            {
+                id: 'iphone16',
+                name: 'iPhone 16',
+                image: 'https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-16-1.jpg',
+                specs: {
+                    processor: 'A18 Bionic',
+                    ram: '8 GB',
+                    display: '6.1" Super Retina XDR',
+                    camera: '48MP + 12MP',
+                    battery: '4,100 mAh',
+                    charging: '30W Wired, 15W MagSafe',
+                    storage: '128GB/256GB/512GB',
+                    material: 'Aluminum',
+                    waterResistance: 'IP68 (6m for 30 mins)',
+                    os: 'iOS 18',
+                    faceId: 'Yes',
+                    dimensions: '147.6 x 71.6 x 7.8 mm',
+                    weight: '173g'
+                },
+                performance: {
+                    cpu: 90,
+                    gpu: 85,
+                    neural: 90,
+                    camera: 85,
+                    battery: 80,
+                    display: 85
+                },
+                sales: [12, 18, 24, 30, 36, 42]
+            },
+            {
+                id: 'iphone15promax',
+                name: 'iPhone 15 Pro Max',
+                image: 'https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-15-pro-max-1.jpg',
+                specs: {
+                    processor: 'A17 Pro Bionic',
+                    ram: '8 GB',
+                    display: '6.7" Super Retina XDR',
+                    camera: '48MP + 12MP + 12MP',
+                    battery: '4,441 mAh',
+                    charging: '27W Wired, 15W MagSafe',
+                    storage: '256GB/512GB/1TB',
+                    material: 'Titanium',
+                    waterResistance: 'IP68 (6m for 30 mins)',
+                    os: 'iOS 17',
+                    faceId: 'Yes',
+                    dimensions: '159.9 x 76.7 x 8.25 mm',
+                    weight: '221g'
+                },
+                performance: {
+                    cpu: 90,
+                    gpu: 92,
+                    neural: 95,
+                    camera: 95,
+                    battery: 85,
+                    display: 90
+                },
+                sales: [20, 30, 40, 50, 45, 40]
+            },
+            {
+                id: 'iphone15pro',
+                name: 'iPhone 15 Pro',
+                image: 'https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-15-pro-1.jpg',
+                specs: {
+                    processor: 'A17 Pro Bionic',
+                    ram: '8 GB',
+                    display: '6.1" Super Retina XDR',
+                    camera: '48MP + 12MP + 12MP',
+                    battery: '3,650 mAh',
+                    charging: '27W Wired, 15W MagSafe',
+                    storage: '128GB/256GB/512GB/1TB',
+                    material: 'Titanium',
+                    waterResistance: 'IP68 (6m for 30 mins)',
+                    os: 'iOS 17',
+                    faceId: 'Yes',
+                    dimensions: '146.6 x 70.6 x 8.25 mm',
+                    weight: '187g'
+                },
+                performance: {
+                    cpu: 90,
+                    gpu: 92,
+                    neural: 95,
+                    camera: 95,
+                    battery: 80,
+                    display: 90
+                },
+                sales: [25, 35, 45, 55, 50, 45]
+            },
+            {
+                id: 'iphone14promax',
+                name: 'iPhone 14 Pro Max',
+                image: 'https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-14-pro-max-1.jpg',
+                specs: {
+                    processor: 'A16 Bionic',
+                    ram: '6 GB',
+                    display: '6.7" Super Retina XDR',
+                    camera: '48MP + 12MP + 12MP',
+                    battery: '4,323 mAh',
+                    charging: '27W Wired, 15W MagSafe',
+                    storage: '128GB/256GB/512GB/1TB',
+                    material: 'Stainless Steel',
+                    waterResistance: 'IP68 (6m for 30 mins)',
+                    os: 'iOS 16',
+                    faceId: 'Yes',
+                    dimensions: '160.7 x 77.6 x 7.85 mm',
+                    weight: '240g'
+                },
+                performance: {
+                    cpu: 85,
+                    gpu: 88,
+                    neural: 90,
+                    camera: 90,
+                    battery: 85,
+                    display: 85
+                },
+                sales: [30, 40, 50, 45, 40, 35]
+            },
+            {
+                id: 'iphone13promax',
+                name: 'iPhone 13 Pro Max',
+                image: 'https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-13-pro-max-01.jpg',
+                specs: {
+                    processor: 'A15 Bionic',
+                    ram: '6 GB',
+                    display: '6.7" Super Retina XDR',
+                    camera: '12MP + 12MP + 12MP',
+                    battery: '4,352 mAh',
+                    charging: '27W Wired, 15W MagSafe',
+                    storage: '128GB/256GB/512GB/1TB',
+                    material: 'Stainless Steel',
+                    waterResistance: 'IP68 (6m for 30 mins)',
+                    os: 'iOS 15',
+                    faceId: 'Yes',
+                    dimensions: '160.8 x 78.1 x 7.65 mm',
+                    weight: '240g'
+                },
+                performance: {
+                    cpu: 80,
+                    gpu: 82,
+                    neural: 85,
+                    camera: 85,
+                    battery: 85,
+                    display: 80
+                },
+                sales: [35, 45, 40, 35, 30, 25]
+            }
+        ];
+
+        // Selected models for comparison
+        let selectedModels = ['iphone16promax', 'iphone15promax', 'iphone14promax'];
+
+        // Load model options
+        function loadModelOptions() {
+            const modelGrid = document.getElementById('model-grid');
+            modelGrid.innerHTML = '';
+            
+            models.forEach(model => {
+                const modelOption = document.createElement('div');
+                modelOption.className = `model-option ${selectedModels.includes(model.id) ? 'selected' : ''}`;
+                modelOption.setAttribute('data-id', model.id);
+                modelOption.innerHTML = `
+                    <img src="${model.image}" alt="${model.name}" onerror="this.src='https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro.jpg'">
+                    <div class="model-name">${model.name}</div>
+                `;
+                
+                // No need for individual click handlers as we're using event delegation
+                
+                modelGrid.appendChild(modelOption);
+            });
+            
+            // Add animation to model options
+            document.querySelectorAll('.model-option').forEach((option, index) => {
+                option.style.opacity = '0';
+                setTimeout(() => {
+                    option.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    option.style.opacity = '1';
+                    option.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        }
+
+        // Toggle model selection
+        function toggleModelSelection(modelId) {
+            console.log("Toggling model:", modelId);
+            const index = selectedModels.indexOf(modelId);
+            
+            if (index === -1) {
+                // Add model to selection (max 3)
+                if (selectedModels.length < 3) {
+                    selectedModels.push(modelId);
+                    console.log("Added model, new selection:", selectedModels);
+                } else {
+                    alert('You can compare up to 3 models at a time. Please remove a model first.');
+                    return;
+                }
+            } else {
+                // Remove model from selection
+                selectedModels.splice(index, 1);
+                console.log("Removed model, new selection:", selectedModels);
+            }
+            
+            // Update UI for all options
+            document.querySelectorAll('.model-option').forEach(option => {
+                const id = option.getAttribute('data-id');
+                if (selectedModels.includes(id)) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Update charts
+            updateCharts(selectedModels);
+        }
+
+        // Update all charts based on selected models
+        function updateCharts(modelIds) {
+            // Get selected model data
+            const selectedModelData = models.filter(model => modelIds.includes(model.id));
+            
+            // Update performance chart
+            updatePerformanceChart(selectedModelData);
+            
+            // Update radar chart
+            updateRadarChart(selectedModelData);
+            
+            // Update specs table
+            updateSpecsTable(selectedModelData);
+            
+            // Update sales chart
+            updateSalesChart(selectedModelData);
+        }
+
+        // Performance chart
+        let performanceChart;
+        function updatePerformanceChart(modelData) {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (performanceChart) {
+                performanceChart.destroy();
+            }
+            
+            // Prepare data for chart
+            const labels = ['CPU', 'GPU', 'Neural Engine', 'Camera', 'Battery', 'Display'];
+            const datasets = modelData.map((model, index) => {
+                const colors = [
+                    'rgba(0, 113, 227, 0.7)',
+                    'rgba(52, 199, 89, 0.7)',
+                    'rgba(255, 149, 0, 0.7)'
+                ];
+                
+                return {
+                    label: model.name,
+                    data: [
+                        model.performance.cpu,
+                        model.performance.gpu,
+                        model.performance.neural,
+                        model.performance.camera,
+                        model.performance.battery,
+                        model.performance.display
+                    ],
+                    backgroundColor: colors[index % colors.length],
+                    borderColor: colors[index % colors.length].replace('0.7', '1'),
+                    borderWidth: 1
+                };
+            });
+            
+            // Create chart
+            performanceChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Performance Score'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 12
+                                },
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleFont: {
+                                size: 14
+                            },
+                            bodyFont: {
+                                size: 13
+                            },
+                            padding: 15,
+                            cornerRadius: 8
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+            
+            // No need to add event listeners here as we're handling them in the DOMContentLoaded event
+        }
+
+        // Update chart type (performance, camera, battery)
+        function updateChartType(chartType) {
+            const selectedModelData = models.filter(model => selectedModels.includes(model.id));
+            
+            let labels, datasets;
+            let chartTitle = 'Performance Comparison';
+            
+            switch(chartType) {
+                case 'performance':
+                    labels = ['CPU', 'GPU', 'Neural Engine', 'Camera', 'Battery', 'Display'];
+                    datasets = selectedModelData.map((model, index) => {
+                        const colors = [
+                            'rgba(0, 113, 227, 0.7)',
+                            'rgba(52, 199, 89, 0.7)',
+                            'rgba(255, 149, 0, 0.7)'
+                        ];
+                        
+                        return {
+                            label: model.name,
+                            data: [
+                                model.performance.cpu,
+                                model.performance.gpu,
+                                model.performance.neural,
+                                model.performance.camera,
+                                model.performance.battery,
+                                model.performance.display
+                            ],
+                            backgroundColor: colors[index % colors.length],
+                            borderColor: colors[index % colors.length].replace('0.7', '1'),
+                            borderWidth: 1
+                        };
+                    });
+                    chartTitle = 'Performance Comparison';
+                    break;
+                    
+                case 'camera':
+                    labels = ['Main Camera', 'Ultra Wide', 'Telephoto', 'Video', 'Night Mode', 'Front Camera'];
+                    datasets = selectedModelData.map((model, index) => {
+                        const colors = [
+                            'rgba(255, 59, 48, 0.7)',
+                            'rgba(255, 149, 0, 0.7)',
+                            'rgba(255, 204, 0, 0.7)'
+                        ];
+                        
+                        // Generate some camera-specific scores based on the model
+                        const baseScore = model.performance.camera;
+                        return {
+                            label: model.name,
+                            data: [
+                                baseScore,
+                                baseScore - 5,
+                                baseScore - 8,
+                                baseScore - 2,
+                                baseScore - 7,
+                                baseScore - 10
+                            ],
+                            backgroundColor: colors[index % colors.length],
+                            borderColor: colors[index % colors.length].replace('0.7', '1'),
+                            borderWidth: 1
+                        };
+                    });
+                    chartTitle = 'Camera Performance Comparison';
+                    break;
+                    
+                case 'battery':
+                    labels = ['Video Playback', 'Audio Playback', 'Web Browsing', 'Gaming', 'Standby', 'Charging Speed'];
+                    datasets = selectedModelData.map((model, index) => {
+                        const colors = [
+                            'rgba(52, 199, 89, 0.7)',
+                            'rgba(90, 200, 250, 0.7)',
+                            'rgba(88, 86, 214, 0.7)'
+                        ];
+                        
+                        // Generate some battery-specific scores based on the model
+                        const baseScore = model.performance.battery;
+                        return {
+                            label: model.name,
+                            data: [
+                                baseScore,
+                                baseScore + 5,
+                                baseScore - 3,
+                                baseScore - 10,
+                                baseScore + 8,
+                                baseScore - 5
+                            ],
+                            backgroundColor: colors[index % colors.length],
+                            borderColor: colors[index % colors.length].replace('0.7', '1'),
+                            borderWidth: 1
+                        };
+                    });
+                    chartTitle = 'Battery Performance Comparison';
+                    break;
+            }
+            
+            // Update chart title
+            document.querySelector('.chart-header .chart-title').textContent = chartTitle;
+            
+            // Update chart data with animation
+            performanceChart.data.labels = labels;
+            performanceChart.data.datasets = datasets;
+            
+            // Apply animation
+            performanceChart.options.animation = {
+                duration: 800,
+                easing: 'easeOutQuart'
+            };
+            
+            performanceChart.update();
+        }
+
+        // Radar chart for overall comparison
+        let radarChart;
+        function updateRadarChart(modelData) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (radarChart) {
+                radarChart.destroy();
+            }
+            
+            // Prepare data for chart
+            const labels = ['Performance', 'Display', 'Camera', 'Battery', 'Design', 'Features'];
+            const datasets = modelData.map((model, index) => {
+                const colors = [
+                    'rgba(0, 113, 227, 0.3)',
+                    'rgba(52, 199, 89, 0.3)',
+                    'rgba(255, 149, 0, 0.3)'
+                ];
+                
+                const borderColors = [
+                    'rgba(0, 113, 227, 1)',
+                    'rgba(52, 199, 89, 1)',
+                    'rgba(255, 149, 0, 1)'
+                ];
+                
+                // Generate overall scores
+                return {
+                    label: model.name,
+                    data: [
+                        (model.performance.cpu + model.performance.gpu) / 2,
+                        model.performance.display,
+                        model.performance.camera,
+                        model.performance.battery,
+                        95 - (index * 5), // Design score decreases with older models
+                        90 - (index * 5)  // Features score decreases with older models
+                    ],
+                    backgroundColor: colors[index % colors.length],
+                    borderColor: borderColors[index % borderColors.length],
+                    borderWidth: 2,
+                    pointBackgroundColor: borderColors[index % borderColors.length],
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: borderColors[index % borderColors.length],
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                };
+            });
+            
+            // Create chart
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true,
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            },
+                            suggestedMin: 50,
+                            suggestedMax: 100,
+                            ticks: {
+                                stepSize: 10,
+                                backdropColor: 'transparent'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 12
+                                },
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleFont: {
+                                size: 14
+                            },
+                            bodyFont: {
+                                size: 13
+                            },
+                            padding: 15,
+                            cornerRadius: 8
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // Update specifications comparison table
+        function updateSpecsTable(modelData) {
+            const table = document.getElementById('specs-table');
+            
+            // Update table header
+            const headerRow = table.querySelector('thead tr');
+            headerRow.innerHTML = '<th>Specification</th>';
+            
+            modelData.forEach(model => {
+                headerRow.innerHTML += `<th>${model.name}</th>`;
+            });
+            
+            // Fill empty columns if less than 3 models selected
+            for (let i = modelData.length; i < 3; i++) {
+                headerRow.innerHTML += '<th>Select a Model</th>';
+            }
+            
+            // Update table body
+            const tbody = table.querySelector('tbody');
+            tbody.innerHTML = '';
+            
+            // List of specifications to display
+            const specsList = [
+                { key: 'processor', label: 'Processor' },
+                { key: 'ram', label: 'RAM' },
+                { key: 'display', label: 'Display' },
+                { key: 'camera', label: 'Camera' },
+                { key: 'battery', label: 'Battery' },
+                { key: 'charging', label: 'Charging' },
+                { key: 'storage', label: 'Storage' },
+                { key: 'material', label: 'Material' },
+                { key: 'waterResistance', label: 'Water Resistance' },
+                { key: 'os', label: 'Operating System' },
+                { key: 'faceId', label: 'Face ID' },
+                { key: 'dimensions', label: 'Dimensions' },
+                { key: 'weight', label: 'Weight' }
+            ];
+            
+            // Create rows for each specification
+            specsList.forEach(spec => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${spec.label}</td>`;
+                
+                modelData.forEach(model => {
+                    row.innerHTML += `<td>${model.specs[spec.key]}</td>`;
+                });
+                
+                // Fill empty columns if less than 3 models selected
+                for (let i = modelData.length; i < 3; i++) {
+                    row.innerHTML += '<td>-</td>';
+                }
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Sales performance chart
+        let salesChart;
+        function updateSalesChart(modelData) {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (salesChart) {
+                salesChart.destroy();
+            }
+            
+            // Prepare data for chart
+            const labels = ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'];
+            const datasets = modelData.map((model, index) => {
+                const colors = [
+                    'rgba(0, 113, 227, 1)',
+                    'rgba(52, 199, 89, 1)',
+                    'rgba(255, 149, 0, 1)'
+                ];
+                
+                return {
+                    label: model.name,
+                    data: model.sales,
+                    borderColor: colors[index % colors.length],
+                    backgroundColor: 'transparent',
+                    tension: 0.4
+                };
+            });
+            
+            // Create chart
+            salesChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Sales (millions)'
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+        
+        // Handle logout
+        document.querySelector('.logout-btn').addEventListener('click', function() {
+            sessionStorage.removeItem('loggedIn');
+            window.location.href = 'login.html';
+        });
+        
+        // Handle sidebar logout
+        document.getElementById('sidebar-logout').addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.removeItem('loggedIn');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

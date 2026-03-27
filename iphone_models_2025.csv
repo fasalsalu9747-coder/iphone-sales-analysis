@@ -1,0 +1,94 @@
+Product Name,Product URL,Brand,Sale Price,Mrp,Discount Percentage,Number Of Ratings,Number Of Reviews,Upc,Star Rating,Ram
+APPLE iPhone 11 (Purple, 64 GB),https://www.example.com/iphone-11-purple,Apple,42999,54900,21,52470,4331,MOBFWQ6BTFFJKGKE,4.6,4 GB
+APPLE iPhone 11 (White, 64 GB),https://www.example.com/iphone-11-white,Apple,42999,54900,21,51470,4231,MOBFWQ6BVWVEH3XE,4.6,4 GB
+APPLE iPhone 11 (Black, 64 GB),https://www.example.com/iphone-11-black,Apple,42999,54900,21,53470,4431,MOBFWQ6BXGJCEYNY,4.6,4 GB
+APPLE iPhone 11 (Red, 64 GB),https://www.example.com/iphone-11-red,Apple,42999,54900,21,49470,4131,MOBFWQ6BYYV3FCU7,4.6,4 GB
+APPLE iPhone 12 (Blue, 64 GB),https://www.example.com/iphone-12-blue,Apple,54999,69900,21,48500,3950,MOBFWQ7BLUE64GB,4.7,4 GB
+APPLE iPhone 12 (Black, 64 GB),https://www.example.com/iphone-12-black,Apple,54999,69900,21,49200,4050,MOBFWQ7BLACK64GB,4.7,4 GB
+APPLE iPhone 12 (White, 64 GB),https://www.example.com/iphone-12-white,Apple,54999,69900,21,47800,3850,MOBFWQ7WHITE64GB,4.7,4 GB
+APPLE iPhone 12 (Green, 64 GB),https://www.example.com/iphone-12-green,Apple,54999,69900,21,46500,3750,MOBFWQ7GREEN64GB,4.7,4 GB
+APPLE iPhone 12 (Purple, 64 GB),https://www.example.com/iphone-12-purple,Apple,54999,69900,21,45200,3650,MOBFWQ7PURPLE64GB,4.7,4 GB
+APPLE iPhone 12 (Red, 64 GB),https://www.example.com/iphone-12-red,Apple,54999,69900,21,47000,3800,MOBFWQ7RED64GB,4.7,4 GB
+APPLE iPhone 12 Pro (Pacific Blue, 128 GB),https://www.example.com/iphone-12-pro-blue,Apple,89999,119900,25,42000,3400,MOBFWQ7PROBLUE128,4.8,6 GB
+APPLE iPhone 12 Pro (Graphite, 128 GB),https://www.example.com/iphone-12-pro-graphite,Apple,89999,119900,25,43000,3500,MOBFWQ7PROGRAPH128,4.8,6 GB
+APPLE iPhone 12 Pro (Silver, 128 GB),https://www.example.com/iphone-12-pro-silver,Apple,89999,119900,25,41000,3300,MOBFWQ7PROSILVER128,4.8,6 GB
+APPLE iPhone 12 Pro (Gold, 128 GB),https://www.example.com/iphone-12-pro-gold,Apple,89999,119900,25,40000,3200,MOBFWQ7PROGOLD128,4.8,6 GB
+APPLE iPhone 12 Pro Max (Pacific Blue, 128 GB),https://www.example.com/iphone-12-promax-blue,Apple,99999,129900,23,38000,3000,MOBFWQ7PROMAXBLUE128,4.8,6 GB
+APPLE iPhone 12 Pro Max (Graphite, 128 GB),https://www.example.com/iphone-12-promax-graphite,Apple,99999,129900,23,39000,3100,MOBFWQ7PROMAXGRAPH128,4.8,6 GB
+APPLE iPhone 12 Pro Max (Silver, 128 GB),https://www.example.com/iphone-12-promax-silver,Apple,99999,129900,23,37000,2900,MOBFWQ7PROMAXSILVER128,4.8,6 GB
+APPLE iPhone 12 Pro Max (Gold, 128 GB),https://www.example.com/iphone-12-promax-gold,Apple,99999,129900,23,36000,2800,MOBFWQ7PROMAXGOLD128,4.8,6 GB
+APPLE iPhone 13 (Pink, 128 GB),https://www.example.com/iphone-13-pink,Apple,59999,79900,25,35000,2700,MOBFWQ8PINK128GB,4.7,4 GB
+APPLE iPhone 13 (Blue, 128 GB),https://www.example.com/iphone-13-blue,Apple,59999,79900,25,36500,2850,MOBFWQ8BLUE128GB,4.7,4 GB
+APPLE iPhone 13 (Midnight, 128 GB),https://www.example.com/iphone-13-midnight,Apple,59999,79900,25,37500,2950,MOBFWQ8MIDNIGHT128GB,4.7,4 GB
+APPLE iPhone 13 (Starlight, 128 GB),https://www.example.com/iphone-13-starlight,Apple,59999,79900,25,34500,2650,MOBFWQ8STARLIGHT128GB,4.7,4 GB
+APPLE iPhone 13 (Green, 128 GB),https://www.example.com/iphone-13-green,Apple,59999,79900,25,33500,2550,MOBFWQ8GREEN128GB,4.7,4 GB
+APPLE iPhone 13 (Red, 128 GB),https://www.example.com/iphone-13-red,Apple,59999,79900,25,35500,2750,MOBFWQ8RED128GB,4.7,4 GB
+APPLE iPhone 13 Pro (Sierra Blue, 128 GB),https://www.example.com/iphone-13-pro-sierrablue,Apple,99999,129900,23,32000,2400,MOBFWQ8PROSBLUE128,4.8,6 GB
+APPLE iPhone 13 Pro (Graphite, 128 GB),https://www.example.com/iphone-13-pro-graphite,Apple,99999,129900,23,33000,2500,MOBFWQ8PROGRAPH128,4.8,6 GB
+APPLE iPhone 13 Pro (Silver, 128 GB),https://www.example.com/iphone-13-pro-silver,Apple,99999,129900,23,31000,2300,MOBFWQ8PROSILVER128,4.8,6 GB
+APPLE iPhone 13 Pro (Gold, 128 GB),https://www.example.com/iphone-13-pro-gold,Apple,99999,129900,23,30000,2200,MOBFWQ8PROGOLD128,4.8,6 GB
+APPLE iPhone 13 Pro (Alpine Green, 128 GB),https://www.example.com/iphone-13-pro-alpinegreen,Apple,99999,129900,23,29000,2100,MOBFWQ8PROAGREEN128,4.8,6 GB
+APPLE iPhone 13 Pro Max (Sierra Blue, 128 GB),https://www.example.com/iphone-13-promax-sierrablue,Apple,109999,139900,21,28000,2000,MOBFWQ8PROMAXSBLUE128,4.9,6 GB
+APPLE iPhone 13 Pro Max (Graphite, 128 GB),https://www.example.com/iphone-13-promax-graphite,Apple,109999,139900,21,29000,2100,MOBFWQ8PROMAXGRAPH128,4.9,6 GB
+APPLE iPhone 13 Pro Max (Silver, 128 GB),https://www.example.com/iphone-13-promax-silver,Apple,109999,139900,21,27000,1900,MOBFWQ8PROMAXSILVER128,4.9,6 GB
+APPLE iPhone 13 Pro Max (Gold, 128 GB),https://www.example.com/iphone-13-promax-gold,Apple,109999,139900,21,26000,1800,MOBFWQ8PROMAXGOLD128,4.9,6 GB
+APPLE iPhone 13 Pro Max (Alpine Green, 128 GB),https://www.example.com/iphone-13-promax-alpinegreen,Apple,109999,139900,21,25000,1700,MOBFWQ8PROMAXAGREEN128,4.9,6 GB
+APPLE iPhone 14 (Blue, 128 GB),https://www.example.com/iphone-14-blue,Apple,69999,79900,12,24000,1600,MOBFWQ9BLUE128GB,4.7,6 GB
+APPLE iPhone 14 (Purple, 128 GB),https://www.example.com/iphone-14-purple,Apple,69999,79900,12,25000,1700,MOBFWQ9PURPLE128GB,4.7,6 GB
+APPLE iPhone 14 (Midnight, 128 GB),https://www.example.com/iphone-14-midnight,Apple,69999,79900,12,26000,1800,MOBFWQ9MIDNIGHT128GB,4.7,6 GB
+APPLE iPhone 14 (Starlight, 128 GB),https://www.example.com/iphone-14-starlight,Apple,69999,79900,12,23000,1500,MOBFWQ9STARLIGHT128GB,4.7,6 GB
+APPLE iPhone 14 (Yellow, 128 GB),https://www.example.com/iphone-14-yellow,Apple,69999,79900,12,22000,1400,MOBFWQ9YELLOW128GB,4.7,6 GB
+APPLE iPhone 14 (Red, 128 GB),https://www.example.com/iphone-14-red,Apple,69999,79900,12,24500,1650,MOBFWQ9RED128GB,4.7,6 GB
+APPLE iPhone 14 Plus (Blue, 128 GB),https://www.example.com/iphone-14-plus-blue,Apple,79999,89900,11,21000,1300,MOBFWQ9PLUSBLUE128GB,4.7,6 GB
+APPLE iPhone 14 Plus (Purple, 128 GB),https://www.example.com/iphone-14-plus-purple,Apple,79999,89900,11,22000,1400,MOBFWQ9PLUSPURPLE128GB,4.7,6 GB
+APPLE iPhone 14 Plus (Midnight, 128 GB),https://www.example.com/iphone-14-plus-midnight,Apple,79999,89900,11,23000,1500,MOBFWQ9PLUSMIDNIGHT128GB,4.7,6 GB
+APPLE iPhone 14 Plus (Starlight, 128 GB),https://www.example.com/iphone-14-plus-starlight,Apple,79999,89900,11,20000,1200,MOBFWQ9PLUSSTARLIGHT128GB,4.7,6 GB
+APPLE iPhone 14 Plus (Yellow, 128 GB),https://www.example.com/iphone-14-plus-yellow,Apple,79999,89900,11,19000,1100,MOBFWQ9PLUSYELLOW128GB,4.7,6 GB
+APPLE iPhone 14 Plus (Red, 128 GB),https://www.example.com/iphone-14-plus-red,Apple,79999,89900,11,21500,1350,MOBFWQ9PLUSRED128GB,4.7,6 GB
+APPLE iPhone 14 Pro (Deep Purple, 128 GB),https://www.example.com/iphone-14-pro-deeppurple,Apple,119999,129900,8,18000,1000,MOBFWQ9PRODEEPPURPLE128,4.8,6 GB
+APPLE iPhone 14 Pro (Space Black, 128 GB),https://www.example.com/iphone-14-pro-spaceblack,Apple,119999,129900,8,19000,1100,MOBFWQ9PROSPACEBLACK128,4.8,6 GB
+APPLE iPhone 14 Pro (Silver, 128 GB),https://www.example.com/iphone-14-pro-silver,Apple,119999,129900,8,17000,900,MOBFWQ9PROSILVER128,4.8,6 GB
+APPLE iPhone 14 Pro (Gold, 128 GB),https://www.example.com/iphone-14-pro-gold,Apple,119999,129900,8,16000,800,MOBFWQ9PROGOLD128,4.8,6 GB
+APPLE iPhone 14 Pro Max (Deep Purple, 128 GB),https://www.example.com/iphone-14-promax-deeppurple,Apple,129999,139900,7,15000,700,MOBFWQ9PROMAXDEEPPURPLE128,4.9,6 GB
+APPLE iPhone 14 Pro Max (Space Black, 128 GB),https://www.example.com/iphone-14-promax-spaceblack,Apple,129999,139900,7,16000,800,MOBFWQ9PROMAXSPACEBLACK128,4.9,6 GB
+APPLE iPhone 14 Pro Max (Silver, 128 GB),https://www.example.com/iphone-14-promax-silver,Apple,129999,139900,7,14000,600,MOBFWQ9PROMAXSILVER128,4.9,6 GB
+APPLE iPhone 14 Pro Max (Gold, 128 GB),https://www.example.com/iphone-14-promax-gold,Apple,129999,139900,7,13000,500,MOBFWQ9PROMAXGOLD128,4.9,6 GB
+APPLE iPhone 15 (Black, 128 GB),https://www.example.com/iphone-15-black,Apple,79999,89900,11,12000,400,MOBFWQ10BLACK128GB,4.8,8 GB
+APPLE iPhone 15 (Blue, 128 GB),https://www.example.com/iphone-15-blue,Apple,79999,89900,11,13000,500,MOBFWQ10BLUE128GB,4.8,8 GB
+APPLE iPhone 15 (Green, 128 GB),https://www.example.com/iphone-15-green,Apple,79999,89900,11,11000,300,MOBFWQ10GREEN128GB,4.8,8 GB
+APPLE iPhone 15 (Pink, 128 GB),https://www.example.com/iphone-15-pink,Apple,79999,89900,11,10000,200,MOBFWQ10PINK128GB,4.8,8 GB
+APPLE iPhone 15 (Yellow, 128 GB),https://www.example.com/iphone-15-yellow,Apple,79999,89900,11,9000,100,MOBFWQ10YELLOW128GB,4.8,8 GB
+APPLE iPhone 15 Plus (Black, 128 GB),https://www.example.com/iphone-15-plus-black,Apple,89999,99900,10,8000,90,MOBFWQ10PLUSBLACK128GB,4.8,8 GB
+APPLE iPhone 15 Plus (Blue, 128 GB),https://www.example.com/iphone-15-plus-blue,Apple,89999,99900,10,9000,100,MOBFWQ10PLUSBLUE128GB,4.8,8 GB
+APPLE iPhone 15 Plus (Green, 128 GB),https://www.example.com/iphone-15-plus-green,Apple,89999,99900,10,7000,80,MOBFWQ10PLUSGREEN128GB,4.8,8 GB
+APPLE iPhone 15 Plus (Pink, 128 GB),https://www.example.com/iphone-15-plus-pink,Apple,89999,99900,10,6000,70,MOBFWQ10PLUSPINK128GB,4.8,8 GB
+APPLE iPhone 15 Plus (Yellow, 128 GB),https://www.example.com/iphone-15-plus-yellow,Apple,89999,99900,10,5000,60,MOBFWQ10PLUSYELLOW128GB,4.8,8 GB
+APPLE iPhone 15 Pro (Natural Titanium, 128 GB),https://www.example.com/iphone-15-pro-naturaltitanium,Apple,134999,144900,7,4000,50,MOBFWQ10PRONATURALTITANIUM128,4.9,8 GB
+APPLE iPhone 15 Pro (Blue Titanium, 128 GB),https://www.example.com/iphone-15-pro-bluetitanium,Apple,134999,144900,7,4500,55,MOBFWQ10PROBLUETITANIUM128,4.9,8 GB
+APPLE iPhone 15 Pro (White Titanium, 128 GB),https://www.example.com/iphone-15-pro-whitetitanium,Apple,134999,144900,7,3500,45,MOBFWQ10PROWHITETITANIUM128,4.9,8 GB
+APPLE iPhone 15 Pro (Black Titanium, 128 GB),https://www.example.com/iphone-15-pro-blacktitanium,Apple,134999,144900,7,3000,40,MOBFWQ10PROBLACKTITANIUM128,4.9,8 GB
+APPLE iPhone 15 Pro Max (Natural Titanium, 256 GB),https://www.example.com/iphone-15-promax-naturaltitanium,Apple,159999,169900,6,2500,35,MOBFWQ10PROMAXNATURALTITANIUM256,5.0,8 GB
+APPLE iPhone 15 Pro Max (Blue Titanium, 256 GB),https://www.example.com/iphone-15-promax-bluetitanium,Apple,159999,169900,6,3000,40,MOBFWQ10PROMAXBLUETITANIUM256,5.0,8 GB
+APPLE iPhone 15 Pro Max (White Titanium, 256 GB),https://www.example.com/iphone-15-promax-whitetitanium,Apple,159999,169900,6,2000,30,MOBFWQ10PROMAXWHITETITANIUM256,5.0,8 GB
+APPLE iPhone 15 Pro Max (Black Titanium, 256 GB),https://www.example.com/iphone-15-promax-blacktitanium,Apple,159999,169900,6,1500,25,MOBFWQ10PROMAXBLACKTITANIUM256,5.0,8 GB
+APPLE iPhone 16 (Midnight, 128 GB),https://www.example.com/iphone-16-midnight,Apple,89999,99900,10,1000,20,MOBFWQ11MIDNIGHT128GB,4.9,8 GB
+APPLE iPhone 16 (Starlight, 128 GB),https://www.example.com/iphone-16-starlight,Apple,89999,99900,10,1200,22,MOBFWQ11STARLIGHT128GB,4.9,8 GB
+APPLE iPhone 16 (Blue, 128 GB),https://www.example.com/iphone-16-blue,Apple,89999,99900,10,800,18,MOBFWQ11BLUE128GB,4.9,8 GB
+APPLE iPhone 16 (Purple, 128 GB),https://www.example.com/iphone-16-purple,Apple,89999,99900,10,600,15,MOBFWQ11PURPLE128GB,4.9,8 GB
+APPLE iPhone 16 (Green, 128 GB),https://www.example.com/iphone-16-green,Apple,89999,99900,10,400,12,MOBFWQ11GREEN128GB,4.9,8 GB
+APPLE iPhone 16 Plus (Midnight, 128 GB),https://www.example.com/iphone-16-plus-midnight,Apple,99999,109900,9,300,10,MOBFWQ11PLUSMIDNIGHT128GB,4.9,8 GB
+APPLE iPhone 16 Plus (Starlight, 128 GB),https://www.example.com/iphone-16-plus-starlight,Apple,99999,109900,9,350,11,MOBFWQ11PLUSSTARLIGHT128GB,4.9,8 GB
+APPLE iPhone 16 Plus (Blue, 128 GB),https://www.example.com/iphone-16-plus-blue,Apple,99999,109900,9,250,9,MOBFWQ11PLUSBLUE128GB,4.9,8 GB
+APPLE iPhone 16 Plus (Purple, 128 GB),https://www.example.com/iphone-16-plus-purple,Apple,99999,109900,9,200,8,MOBFWQ11PLUSPURPLE128GB,4.9,8 GB
+APPLE iPhone 16 Plus (Green, 128 GB),https://www.example.com/iphone-16-plus-green,Apple,99999,109900,9,150,7,MOBFWQ11PLUSGREEN128GB,4.9,8 GB
+APPLE iPhone 16 Pro (Titanium Black, 128 GB),https://www.example.com/iphone-16-pro-titaniumblack,Apple,149999,159900,6,100,6,MOBFWQ11PROTITANIUMBLACK128,5.0,12 GB
+APPLE iPhone 16 Pro (Titanium White, 128 GB),https://www.example.com/iphone-16-pro-titaniumwhite,Apple,149999,159900,6,120,7,MOBFWQ11PROTITANIUMWHITE128,5.0,12 GB
+APPLE iPhone 16 Pro (Titanium Natural, 128 GB),https://www.example.com/iphone-16-pro-titaniumnatural,Apple,149999,159900,6,80,5,MOBFWQ11PROTITANIUMNATURAL128,5.0,12 GB
+APPLE iPhone 16 Pro (Titanium Blue, 128 GB),https://www.example.com/iphone-16-pro-titaniumblue,Apple,149999,159900,6,60,4,MOBFWQ11PROTITANIUMBLUE128,5.0,12 GB
+APPLE iPhone 16 Pro Max (Titanium Black, 256 GB),https://www.example.com/iphone-16-promax-titaniumblack,Apple,169999,179900,5,40,3,MOBFWQ11PROMAXTITANIUMBLACK256,5.0,12 GB
+APPLE iPhone 16 Pro Max (Titanium White, 256 GB),https://www.example.com/iphone-16-promax-titaniumwhite,Apple,169999,179900,5,50,4,MOBFWQ11PROMAXTITANIUMWHITE256,5.0,12 GB
+APPLE iPhone 16 Pro Max (Titanium Natural, 256 GB),https://www.example.com/iphone-16-promax-titaniumnatural,Apple,169999,179900,5,30,2,MOBFWQ11PROMAXTITANIUMNATURAL256,5.0,12 GB
+APPLE iPhone 16 Pro Max (Titanium Blue, 256 GB),https://www.example.com/iphone-16-promax-titaniumblue,Apple,169999,179900,5,20,1,MOBFWQ11PROMAXTITANIUMBLUE256,5.0,12 GB
+APPLE iPhone SE 3 (2022) (Midnight, 64 GB),https://www.example.com/iphone-se3-midnight,Apple,39999,49900,20,5000,400,MOBFWQ12SE3MIDNIGHT64,4.5,4 GB
+APPLE iPhone SE 3 (2022) (Starlight, 64 GB),https://www.example.com/iphone-se3-starlight,Apple,39999,49900,20,4800,380,MOBFWQ12SE3STARLIGHT64,4.5,4 GB
+APPLE iPhone SE 3 (2022) (Red, 64 GB),https://www.example.com/iphone-se3-red,Apple,39999,49900,20,4600,360,MOBFWQ12SE3RED64,4.5,4 GB

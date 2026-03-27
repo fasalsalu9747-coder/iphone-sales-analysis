@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Sales Analysis - Product Comparison</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-mobile-alt"></i>
+                <h2>iPhone Analysis</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="product-comparison.html" class="nav-link active">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Product Comparison</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="price-analysis.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Price Analysis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="model-comparison.html" class="nav-link">
+                        <i class="fas fa-mobile"></i>
+                        <span>Model Comparison</span>
+                    </a>
+                </li>
+                <li class="nav-item" style="margin-top: auto;">
+                    <a href="#" class="nav-link" id="sidebar-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Product Comparison</h1>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Fasal&background=0D8ABC&color=fff" alt="User Avatar">
+                    <span class="user-name">Fasal</span>
+                    <button class="logout-btn" onclick="location.href='login.html'">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Selection -->
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label class="filter-label">Select iPhone Series</label>
+                    <select class="filter-select" id="series-select">
+                        <option value="all">All Series</option>
+                        <option value="16">iPhone 16 Series</option>
+                        <option value="15">iPhone 15 Series</option>
+                        <option value="14">iPhone 14 Series</option>
+                        <option value="13">iPhone 13 Series</option>
+                        <option value="12">iPhone 12 Series</option>
+                        <option value="11">iPhone 11 Series</option>
+                        <option value="se">iPhone SE Series</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Model Type</label>
+                    <select class="filter-select" id="model-type-select">
+                        <option value="all">All Models</option>
+                        <option value="Pro Max">Pro Max</option>
+                        <option value="Pro">Pro</option>
+                        <option value="Plus">Plus</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Mini">Mini</option>
+                        <option value="SE">SE</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Storage</label>
+                    <select class="filter-select" id="storage-select">
+                        <option value="all">All Storage</option>
+                        <option value="64">64 GB</option>
+                        <option value="128">128 GB</option>
+                        <option value="256">256 GB</option>
+                        <option value="512">512 GB</option>
+                        <option value="1024">1 TB</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Sort By</label>
+                    <select class="filter-select" id="sort-select">
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating-desc">Rating: High to Low</option>
+                        <option value="discount-desc">Discount: High to Low</option>
+                        <option value="reviews-desc">Reviews: Most to Least</option>
+                    </select>
+                </div>
+                <button class="filter-btn" id="apply-filter">Apply Filter</button>
+            </div>
+
+            <!-- Product Comparison Cards -->
+            <div class="comparison-container" id="product-container">
+                <!-- Product cards will be dynamically loaded here -->
+            </div>
+
+            <!-- Comparison Chart -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Selected Products Comparison</h2>
+                    <div class="chart-actions">
+                        <button class="chart-btn active" data-chart="price">Price</button>
+                        <button class="chart-btn" data-chart="rating">Rating</button>
+                        <button class="chart-btn" data-chart="discount">Discount</button>
+                    </div>
+                </div>
+                <div class="chart">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Feature Comparison Table -->
+            <div class="table-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">Feature Comparison</h2>
+                </div>
+                <table class="data-table" id="feature-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>iPhone 16 Pro Max</th>
+                            <th>iPhone 16 Pro</th>
+                            <th>iPhone 16</th>
+                            <th>iPhone 15 Pro Max</th>
+                            <th>iPhone 14 Pro Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Display</td>
+                            <td>6.9" Super Retina XDR</td>
+                            <td>6.3" Super Retina XDR</td>
+                            <td>6.1" Super Retina XDR</td>
+                            <td>6.7" Super Retina XDR</td>
+                            <td>6.7" Super Retina XDR</td>
+                        </tr>
+                        <tr>
+                            <td>Refresh Rate</td>
+                            <td>1-120Hz ProMotion</td>
+                            <td>1-120Hz ProMotion</td>
+                            <td>60Hz</td>
+                            <td>1-120Hz ProMotion</td>
+                            <td>1-120Hz ProMotion</td>
+                        </tr>
+                        <tr>
+                            <td>Processor</td>
+                            <td>A18 Pro Bionic</td>
+                            <td>A18 Pro Bionic</td>
+                            <td>A18 Bionic</td>
+                            <td>A17 Pro Bionic</td>
+                            <td>A16 Bionic</td>
+                        </tr>
+                        <tr>
+                            <td>RAM</td>
+                            <td>12 GB</td>
+                            <td>12 GB</td>
+                            <td>8 GB</td>
+                            <td>8 GB</td>
+                            <td>6 GB</td>
+                        </tr>
+                        <tr>
+                            <td>Storage Options</td>
+                            <td>256GB/512GB/1TB</td>
+                            <td>256GB/512GB/1TB</td>
+                            <td>128GB/256GB/512GB</td>
+                            <td>256GB/512GB/1TB</td>
+                            <td>128GB/256GB/512GB/1TB</td>
+                        </tr>
+                        <tr>
+                            <td>Main Camera</td>
+                            <td>48MP (f/1.78)</td>
+                            <td>48MP (f/1.78)</td>
+                            <td>48MP (f/1.6)</td>
+                            <td>48MP (f/1.78)</td>
+                            <td>48MP (f/1.78)</td>
+                        </tr>
+                        <tr>
+                            <td>Ultra Wide</td>
+                            <td>48MP (f/2.2)</td>
+                            <td>48MP (f/2.2)</td>
+                            <td>12MP (f/2.4)</td>
+                            <td>12MP (f/2.2)</td>
+                            <td>12MP (f/2.2)</td>
+                        </tr>
+                        <tr>
+                            <td>Telephoto</td>
+                            <td>48MP 5x (f/2.8)</td>
+                            <td>48MP 3x (f/2.8)</td>
+                            <td>None</td>
+                            <td>12MP 5x (f/2.8)</td>
+                            <td>12MP 3x (f/2.8)</td>
+                        </tr>
+                        <tr>
+                            <td>Battery</td>
+                            <td>4,700 mAh</td>
+                            <td>4,500 mAh</td>
+                            <td>3,800 mAh</td>
+                            <td>4,441 mAh</td>
+                            <td>4,323 mAh</td>
+                        </tr>
+                        <tr>
+                            <td>Charging Speed</td>
+                            <td>35W Wired, 15W MagSafe</td>
+                            <td>35W Wired, 15W MagSafe</td>
+                            <td>25W Wired, 15W MagSafe</td>
+                            <td>27W Wired, 15W MagSafe</td>
+                            <td>27W Wired, 15W MagSafe</td>
+                        </tr>
+                        <tr>
+                            <td>Material</td>
+                            <td>Titanium</td>
+                            <td>Titanium</td>
+                            <td>Aluminum</td>
+                            <td>Titanium</td>
+                            <td>Stainless Steel</td>
+                        </tr>
+                        <tr>
+                            <td>Water Resistance</td>
+                            <td>IP68 (6m for 30 mins)</td>
+                            <td>IP68 (6m for 30 mins)</td>
+                            <td>IP68 (6m for 30 mins)</td>
+                            <td>IP68 (6m for 30 mins)</td>
+                            <td>IP68 (6m for 30 mins)</td>
+                        </tr>
+                        <tr>
+                            <td>Action Button</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td>Camera Control</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!sessionStorage.getItem('loggedIn')) {
+                window.location.href = 'login.html';
+            }
+            
+            // Load products
+            loadProducts();
+            
+            // Initialize comparison chart
+            initComparisonChart();
+        });
+
+        // Product data
+        const products = [
+            // iPhone 16 Series
+            {
+                id: 1,
+                name: "iPhone 16 Pro Max (Titanium Black, 256 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg",
+                price: 169999,
+                originalPrice: 179900,
+                discount: "5%",
+                rating: 5.0,
+                reviews: 40,
+                series: "16",
+                ram: "12 GB",
+                storage: "256 GB"
+            },
+            {
+                id: 2,
+                name: "iPhone 16 Pro (Titanium White, 256 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro.jpg",
+                price: 149999,
+                originalPrice: 159900,
+                discount: "6%",
+                rating: 4.9,
+                reviews: 35,
+                series: "16",
+                ram: "12 GB",
+                storage: "256 GB"
+            },
+            {
+                id: 3,
+                name: "iPhone 16 Plus (Blue, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-plus.jpg",
+                price: 109999,
+                originalPrice: 114900,
+                discount: "4%",
+                rating: 4.8,
+                reviews: 28,
+                series: "16",
+                ram: "8 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 4,
+                name: "iPhone 16 (Pink, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg",
+                price: 99999,
+                originalPrice: 104900,
+                discount: "5%",
+                rating: 4.8,
+                reviews: 32,
+                series: "16",
+                ram: "8 GB",
+                storage: "128 GB"
+            },
+            
+            // iPhone 15 Series
+            {
+                id: 5,
+                name: "iPhone 15 Pro Max (Natural Titanium, 256 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg",
+                price: 159999,
+                originalPrice: 169900,
+                discount: "6%",
+                rating: 5.0,
+                reviews: 2500,
+                series: "15",
+                ram: "8 GB",
+                storage: "256 GB"
+            },
+            {
+                id: 6,
+                name: "iPhone 15 Pro (Blue Titanium, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro.jpg",
+                price: 134999,
+                originalPrice: 144900,
+                discount: "7%",
+                rating: 4.9,
+                reviews: 1800,
+                series: "15",
+                ram: "8 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 7,
+                name: "iPhone 15 Plus (Green, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-plus.jpg",
+                price: 89999,
+                originalPrice: 99900,
+                discount: "10%",
+                rating: 4.8,
+                reviews: 1200,
+                series: "15",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 8,
+                name: "iPhone 15 (Pink, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg",
+                price: 79999,
+                originalPrice: 89900,
+                discount: "11%",
+                rating: 4.8,
+                reviews: 1500,
+                series: "15",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            
+            // iPhone 14 Series
+            {
+                id: 9,
+                name: "iPhone 14 Pro Max (Deep Purple, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro-max-.jpg",
+                price: 129999,
+                originalPrice: 139900,
+                discount: "7%",
+                rating: 4.9,
+                reviews: 15000,
+                series: "14",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 10,
+                name: "iPhone 14 Pro (Space Black, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro.jpg",
+                price: 119999,
+                originalPrice: 129900,
+                discount: "8%",
+                rating: 4.9,
+                reviews: 12000,
+                series: "14",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 11,
+                name: "iPhone 14 Plus (Blue, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-plus.jpg",
+                price: 79999,
+                originalPrice: 89900,
+                discount: "11%",
+                rating: 4.7,
+                reviews: 8500,
+                series: "14",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 12,
+                name: "iPhone 14 (Midnight, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg",
+                price: 69999,
+                originalPrice: 79900,
+                discount: "12%",
+                rating: 4.7,
+                reviews: 9800,
+                series: "14",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            
+            // iPhone 13 Series
+            {
+                id: 13,
+                name: "iPhone 13 Pro Max (Sierra Blue, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13-pro-max.jpg",
+                price: 109999,
+                originalPrice: 139900,
+                discount: "21%",
+                rating: 4.9,
+                reviews: 28000,
+                series: "13",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 14,
+                name: "iPhone 13 Pro (Graphite, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13-pro.jpg",
+                price: 99999,
+                originalPrice: 119900,
+                discount: "17%",
+                rating: 4.8,
+                reviews: 22000,
+                series: "13",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 15,
+                name: "iPhone 13 (Blue, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg",
+                price: 59999,
+                originalPrice: 79900,
+                discount: "25%",
+                rating: 4.7,
+                reviews: 32000,
+                series: "13",
+                ram: "4 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 16,
+                name: "iPhone 13 Mini (Pink, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13-mini.jpg",
+                price: 49999,
+                originalPrice: 69900,
+                discount: "28%",
+                rating: 4.6,
+                reviews: 18000,
+                series: "13",
+                ram: "4 GB",
+                storage: "128 GB"
+            },
+            
+            // iPhone 12 Series
+            {
+                id: 17,
+                name: "iPhone 12 Pro Max (Pacific Blue, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-pro-max-.jpg",
+                price: 99999,
+                originalPrice: 129900,
+                discount: "23%",
+                rating: 4.8,
+                reviews: 38000,
+                series: "12",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 18,
+                name: "iPhone 12 Pro (Gold, 128 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-pro.jpg",
+                price: 89999,
+                originalPrice: 119900,
+                discount: "25%",
+                rating: 4.7,
+                reviews: 32000,
+                series: "12",
+                ram: "6 GB",
+                storage: "128 GB"
+            },
+            {
+                id: 19,
+                name: "iPhone 12 (Purple, 64 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12.jpg",
+                price: 54999,
+                originalPrice: 79900,
+                discount: "31%",
+                rating: 4.7,
+                reviews: 42000,
+                series: "12",
+                ram: "4 GB",
+                storage: "64 GB"
+            },
+            {
+                id: 20,
+                name: "iPhone 12 Mini (Red, 64 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-mini.jpg",
+                price: 44999,
+                originalPrice: 69900,
+                discount: "36%",
+                rating: 4.6,
+                reviews: 28000,
+                series: "12",
+                ram: "4 GB",
+                storage: "64 GB"
+            },
+            
+            // iPhone 11 Series
+            {
+                id: 21,
+                name: "iPhone 11 Pro Max (Midnight Green, 64 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11-pro-max-.jpg",
+                price: 79999,
+                originalPrice: 109900,
+                discount: "27%",
+                rating: 4.7,
+                reviews: 48000,
+                series: "11",
+                ram: "4 GB",
+                storage: "64 GB"
+            },
+            {
+                id: 22,
+                name: "iPhone 11 Pro (Space Grey, 64 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11-pro.jpg",
+                price: 69999,
+                originalPrice: 99900,
+                discount: "30%",
+                rating: 4.7,
+                reviews: 42000,
+                series: "11",
+                ram: "4 GB",
+                storage: "64 GB"
+            },
+            {
+                id: 23,
+                name: "iPhone 11 (Purple, 64 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11.jpg",
+                price: 42999,
+                originalPrice: 54900,
+                discount: "21%",
+                rating: 4.6,
+                reviews: 52470,
+                series: "11",
+                ram: "4 GB",
+                storage: "64 GB"
+            },
+            
+            // iPhone SE Series
+            {
+                id: 24,
+                name: "iPhone SE (2022, Red, 64 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-se-2022.jpg",
+                price: 34999,
+                originalPrice: 43900,
+                discount: "20%",
+                rating: 4.5,
+                reviews: 22000,
+                series: "se",
+                ram: "4 GB",
+                storage: "64 GB"
+            },
+            {
+                id: 25,
+                name: "iPhone SE (2020, White, 64 GB)",
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-se-2020.jpg",
+                price: 29999,
+                originalPrice: 39900,
+                discount: "25%",
+                rating: 4.4,
+                reviews: 32000,
+                series: "se",
+                ram: "3 GB",
+                storage: "64 GB"
+            }
+        ];
+
+        // Selected products for comparison
+        let selectedProducts = [];
+
+        // Load products based on filters
+        function loadProducts() {
+            // Get the container and create a loading overlay
+            const container = document.getElementById('product-container');
+            const mainContent = document.querySelector('.main-content');
+            
+            // Create a loading overlay instead of replacing container content
+            const loadingOverlay = document.createElement('div');
+            loadingOverlay.className = 'loading-overlay';
+            loadingOverlay.innerHTML = '<div class="loading-spinner"></div><div>Finding the perfect iPhone for you...</div>';
+            mainContent.appendChild(loadingOverlay);
+            
+            // Get filter values
+            const seriesFilter = document.getElementById('series-select').value;
+            const modelTypeFilter = document.getElementById('model-type-select').value;
+            const storageFilter = document.getElementById('storage-select').value;
+            const sortBy = document.getElementById('sort-select').value;
+            
+            // Disable the filter button during loading
+            const filterBtn = document.getElementById('apply-filter');
+            filterBtn.disabled = true;
+            filterBtn.classList.add('disabled');
+            filterBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Applying...';
+            
+            console.log("Applying filters:", {
+                series: seriesFilter,
+                modelType: modelTypeFilter,
+                storage: storageFilter,
+                sortBy: sortBy
+            });
+            
+            // Process in the next event loop to allow UI to update
+            setTimeout(() => {
+                try {
+                    // Filter products
+                    let filteredProducts = [...products]; // Create a copy to avoid modifying original
+                    
+                    // Filter by series
+                    if (seriesFilter !== 'all') {
+                        filteredProducts = filteredProducts.filter(product => product.series === seriesFilter);
+                    }
+                    
+                    // Filter by model type
+                    if (modelTypeFilter !== 'all') {
+                        filteredProducts = filteredProducts.filter(product => {
+                            // Check if the product name contains the model type
+                            return product.name.toLowerCase().includes(modelTypeFilter.toLowerCase());
+                        });
+                    }
+                    
+                    // Filter by storage
+                    if (storageFilter !== 'all') {
+                        filteredProducts = filteredProducts.filter(product => {
+                            return product.storage.includes(storageFilter + " GB");
+                        });
+                    }
+                    
+                    // Sort products
+                    switch(sortBy) {
+                        case 'price-asc':
+                            filteredProducts.sort((a, b) => a.price - b.price);
+                            break;
+                        case 'price-desc':
+                            filteredProducts.sort((a, b) => b.price - a.price);
+                            break;
+                        case 'rating-desc':
+                            filteredProducts.sort((a, b) => b.rating - a.rating);
+                            break;
+                        case 'discount-desc':
+                            filteredProducts.sort((a, b) => parseFloat(b.discount) - parseFloat(a.discount));
+                            break;
+                        case 'reviews-desc':
+                            filteredProducts.sort((a, b) => b.reviews - a.reviews);
+                            break;
+                    }
+                    
+                    // Clear the container
+                    container.innerHTML = '';
+                    
+                    // Short delay to ensure smooth transition
+                    setTimeout(() => {
+            
+            // Create product cards
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" 
+                             onerror="this.onerror=null; this.src='https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg';">
+                    </div>
+                    <h3 class="product-name">${product.name}</h3>
+                    <div class="product-price">₹${product.price.toLocaleString()} <span class="original-price">₹${product.originalPrice.toLocaleString()}</span></div>
+                    <div class="product-discount">${product.discount} OFF</div>
+                    <div class="product-rating">
+                        <div class="stars">
+                            ${getStarRating(product.rating)}
+                        </div>
+                        <div class="count">(${product.reviews.toLocaleString()} reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">RAM:</span>
+                            <span class="spec-value">${product.ram}</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Storage:</span>
+                            <span class="spec-value">${product.storage}</span>
+                        </div>
+                    </div>
+                    <button class="compare-btn" data-id="${product.id}" onclick="toggleProductSelection(${product.id})">
+                        ${isProductSelected(product.id) ? 'Remove from Comparison' : 'Add to Comparison'}
+                    </button>
+                `;
+                container.appendChild(card);
+                
+                // Add fade-in animation to each card
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 50 * filteredProducts.indexOf(product));
+            });
+            
+            // Re-enable the filter button
+            filterBtn.disabled = false;
+            filterBtn.classList.remove('disabled');
+            filterBtn.innerHTML = 'Apply Filter';
+            
+            // Show message if no products match the filter
+            if (filteredProducts.length === 0) {
+                container.innerHTML = `
+                    <div class="no-products-message">
+                        <i class="fas fa-search"></i>
+                        <p>No products match your filter criteria.</p>
+                        <button class="reset-filter-btn" onclick="resetFilters()">Reset Filters</button>
+                    </div>
+                `;
+            }
+            
+                        // Update the comparison chart if there are selected products
+                        if (selectedProducts.length > 0) {
+                            updateComparisonChart();
+                        }
+                        
+                        // Remove the loading overlay
+                        const overlay = document.querySelector('.loading-overlay');
+                        if (overlay) {
+                            overlay.classList.add('fade-out');
+                            setTimeout(() => {
+                                overlay.remove();
+                            }, 300);
+                        }
+                    }, 300); // End of inner setTimeout
+                } catch (error) {
+                    console.error("Error in loadProducts:", error);
+                    container.innerHTML = `
+                        <div class="no-products-message">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>Something went wrong while loading products. Please try again.</p>
+                            <button class="reset-filter-btn" onclick="resetFilters()">Reset Filters</button>
+                        </div>
+                    `;
+                    
+                    // Remove the loading overlay in case of error
+                    const overlay = document.querySelector('.loading-overlay');
+                    if (overlay) overlay.remove();
+                    
+                    // Re-enable the filter button
+                    filterBtn.disabled = false;
+                    filterBtn.classList.remove('disabled');
+                    filterBtn.innerHTML = 'Apply Filter';
+                }
+            }, 300); // End of outer setTimeout
+        }
+        
+        // Function to reset filters
+        function resetFilters() {
+            document.getElementById('series-select').value = 'all';
+            document.getElementById('model-type-select').value = 'all';
+            document.getElementById('storage-select').value = 'all';
+            document.getElementById('sort-select').value = 'price-asc';
+            loadProducts();
+        }
+
+        // Generate star rating HTML
+        function getStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (halfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Check if product is selected for comparison
+        function isProductSelected(productId) {
+            return selectedProducts.includes(productId);
+        }
+
+        // Toggle product selection for comparison
+        function toggleProductSelection(productId) {
+            const index = selectedProducts.indexOf(productId);
+            
+            if (index === -1) {
+                // Add product to comparison (max 3)
+                if (selectedProducts.length < 3) {
+                    selectedProducts.push(productId);
+                } else {
+                    alert('You can compare up to 3 products at a time. Please remove a product first.');
+                    return;
+                }
+            } else {
+                // Remove product from comparison
+                selectedProducts.splice(index, 1);
+            }
+            
+            // Update button text
+            document.querySelectorAll('.compare-btn').forEach(btn => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                btn.textContent = isProductSelected(id) ? 'Remove from Comparison' : 'Add to Comparison';
+            });
+            
+            // Update comparison chart
+            updateComparisonChart();
+            
+            // Update feature table
+            updateFeatureTable();
+        }
+        
+        // Handle logout
+        document.querySelector('.logout-btn').addEventListener('click', function() {
+            sessionStorage.removeItem('loggedIn');
+            window.location.href = 'login.html';
+        });
+        
+        // Handle sidebar logout
+        document.getElementById('sidebar-logout').addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.removeItem('loggedIn');
+            window.location.href = 'login.html';
+        });
+
+        // Initialize comparison chart
+        let comparisonChart;
+        function initComparisonChart() {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            comparisonChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Price (₹)',
+                        data: [],
+                        backgroundColor: [
+                            'rgba(0, 113, 227, 0.7)',
+                            'rgba(52, 199, 89, 0.7)',
+                            'rgba(255, 149, 0, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 113, 227, 1)',
+                            'rgba(52, 199, 89, 1)',
+                            'rgba(255, 149, 0, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Price (₹)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value;
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+            
+            // Chart type buttons
+            document.querySelectorAll('.chart-btn[data-chart]').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.chart-btn[data-chart]').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const chartType = this.getAttribute('data-chart');
+                    updateComparisonChart(chartType);
+                });
+            });
+        }
+
+        // Update comparison chart
+        function updateComparisonChart(chartType = 'price') {
+            const selectedProductsData = products.filter(product => selectedProducts.includes(product.id));
+            
+            // Check if there are any selected products
+            if (selectedProductsData.length === 0) {
+                // No products selected, show default state
+                comparisonChart.data.labels = ['No products selected'];
+                comparisonChart.data.datasets[0].data = [0];
+                comparisonChart.options.plugins.title = {
+                    display: true,
+                    text: 'Select products to compare',
+                    font: {
+                        size: 16
+                    }
+                };
+                comparisonChart.update();
+                return;
+            }
+            
+            // Update chart labels and data
+            comparisonChart.data.labels = selectedProductsData.map(product => product.name.split(' (')[0]);
+            
+            let dataValues, yAxisLabel;
+            
+            switch(chartType) {
+                case 'price':
+                    dataValues = selectedProductsData.map(product => product.price);
+                    yAxisLabel = 'Price (₹)';
+                    comparisonChart.options.scales.y.ticks.callback = function(value) {
+                        return '₹' + value;
+                    };
+                    break;
+                case 'rating':
+                    dataValues = selectedProductsData.map(product => product.rating * 20); // Scale to 0-100
+                    yAxisLabel = 'Rating (out of 5)';
+                    comparisonChart.options.scales.y.ticks.callback = function(value) {
+                        return (value / 20).toFixed(1);
+                    };
+                    break;
+                case 'discount':
+                    dataValues = selectedProductsData.map(product => parseFloat(product.discount));
+                    yAxisLabel = 'Discount (%)';
+                    comparisonChart.options.scales.y.ticks.callback = function(value) {
+                        return value + '%';
+                    };
+                    break;
+            }
+            
+            comparisonChart.data.datasets[0].data = dataValues;
+            comparisonChart.data.datasets[0].label = yAxisLabel;
+            comparisonChart.options.scales.y.title.text = yAxisLabel;
+            
+            // Update chart title based on chart type
+            let chartTitle;
+            switch(chartType) {
+                case 'price':
+                    chartTitle = 'Price Comparison';
+                    break;
+                case 'rating':
+                    chartTitle = 'Rating Comparison';
+                    break;
+                case 'discount':
+                    chartTitle = 'Discount Comparison';
+                    break;
+                default:
+                    chartTitle = 'Product Comparison';
+            }
+            
+            comparisonChart.options.plugins.title = {
+                display: true,
+                text: chartTitle + ` (${selectedProductsData.length} products)`,
+                font: {
+                    size: 16,
+                    weight: 'bold'
+                },
+                padding: {
+                    top: 10,
+                    bottom: 20
+                }
+            };
+            
+            comparisonChart.update();
+        }
+
+        // Update feature comparison table
+        function updateFeatureTable() {
+            const selectedProductsData = products.filter(product => selectedProducts.includes(product.id));
+            const table = document.getElementById('feature-table');
+            
+            // Update table header
+            const headerRow = table.querySelector('thead tr');
+            headerRow.innerHTML = '<th>Feature</th>';
+            
+            selectedProductsData.forEach(product => {
+                headerRow.innerHTML += `<th>${product.name.split(' (')[0]}</th>`;
+            });
+            
+            // Fill empty columns if less than 3 products selected
+            for (let i = selectedProductsData.length; i < 3; i++) {
+                headerRow.innerHTML += '<th>Select a Product</th>';
+            }
+        }
+
+        // Apply filter button
+        document.getElementById('apply-filter').addEventListener('click', loadProducts);
+    </script>
+</body>
+</html>
